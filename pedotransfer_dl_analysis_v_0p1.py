@@ -614,56 +614,56 @@ tex_dic['comp_table'].append(aux)
 
 #sys.exit()
 #%%
-pd.set_option('display.max_columns', None)
-pd.set_option('display.max_rows', None)
-pd.options.display.width=140
-df_table=[]
-for (f,d,e), df in tbl.groupby(['Phase', 'Dataset','Estimator']):
-    for m in metrics:
-        x, s = [], []
-        for v in df[m].values:
-            x_,s_ = v.split(' ')
-            x_    = float(x_)
-            x.append(x_)
-            s.append(s_)
+# pd.set_option('display.max_columns', None)
+# pd.set_option('display.max_rows', None)
+# pd.options.display.width=140
+# df_table=[]
+# for (f,d,e), df in tbl.groupby(['Phase', 'Dataset','Estimator']):
+#     for m in metrics:
+#         x, s = [], []
+#         for v in df[m].values:
+#             x_,s_ = v.split(' ')
+#             x_    = float(x_)
+#             x.append(x_)
+#             s.append(s_)
         
-        x_idx     = np.argmax(x) if m in metrics_max else np.argmin(x)
-        x         =[fmt(i) for i in x]
-        x[x_idx]  = '{ \\bf '+x[x_idx]+'}'
+#         x_idx     = np.argmax(x) if m in metrics_max else np.argmin(x)
+#         x         =[fmt(i) for i in x]
+#         x[x_idx]  = '{ \\bf '+x[x_idx]+'}'
         
-        df[m]     = [ i+' '+j for (i,j) in zip(x,s)]
+#         df[m]     = [ i+' '+j for (i,j) in zip(x,s)]
         
         
-    fn = basename+'_comparison_datasets'+'_table_'+d.lower()+'_'+f.lower()+'.tex'
-    fn = re.sub('\^','', re.sub('\$','',fn))
-    fn = re.sub('\(','', re.sub('\)','',fn))
-    fn = re.sub(' ','_', re.sub('\/','',fn))
+#     fn = basename+'_comparison_datasets'+'_table_'+d.lower()+'_'+f.lower()+'.tex'
+#     fn = re.sub('\^','', re.sub('\$','',fn))
+#     fn = re.sub('\(','', re.sub('\)','',fn))
+#     fn = re.sub(' ','_', re.sub('\/','',fn))
     
-    print('\n'+'='*80+'\n'+str(d)+' '+str(f)+'\n'+'='*80)
-    print(fn)
-    df['Modeling Phase']=df['Phase']
-    df.drop(['Phase',], axis=1)
-    #df1=df[['Modeling Phase', 'Dataset', 'Estimator', 'R', 'VAF', 'RMSE (MJ/m$^2$)', 'MAE (MJ/m$^2$)', 'NSE']]
-    df1=df[['Modeling Phase', 'Dataset', 'Output', 'Estimator', ]+metrics]
-    #df.drop(['Output', 'Dataset', 'Phase'], axis=1, inplace=True)
-    print(df1)
-    df1.to_latex(buf=fn, index=False, escape=False, label=fn, caption=cpt, column_format='r'*df1.shape[1])
-    df_table.append(df1)
+#     print('\n'+'='*80+'\n'+str(d)+' '+str(f)+'\n'+'='*80)
+#     print(fn)
+#     df['Modeling Phase']=df['Phase']
+#     df.drop(['Phase',], axis=1)
+#     #df1=df[['Modeling Phase', 'Dataset', 'Estimator', 'R', 'VAF', 'RMSE (MJ/m$^2$)', 'MAE (MJ/m$^2$)', 'NSE']]
+#     df1=df[['Modeling Phase', 'Dataset', 'Output', 'Estimator', ]+metrics]
+#     #df.drop(['Output', 'Dataset', 'Phase'], axis=1, inplace=True)
+#     print(df1)
+#     df1.to_latex(buf=fn, index=False, escape=False, label=fn, caption=cpt, column_format='r'*df1.shape[1])
+#     df_table.append(df1)
 
-df_table=pd.concat(df_table)
+# df_table=pd.concat(df_table)
 
-fn = basename+'_comparison_datasets'+'_table'+'.tex'
-fn = re.sub('-','_', re.sub('\/','',fn)).lower()
-df_table.drop(labels=['Modeling Phase'], axis=1, inplace=True)
-df_table.to_latex(buf=fn, index=False, escape=False, label=fn, caption=cpt, column_format='r'*df_table.shape[1])
-#print(df_table)
+# fn = basename+'_comparison_datasets'+'_table'+'.tex'
+# fn = re.sub('-','_', re.sub('\/','',fn)).lower()
+# df_table.drop(labels=['Modeling Phase'], axis=1, inplace=True)
+# df_table.to_latex(buf=fn, index=False, escape=False, label=fn, caption=cpt, column_format='r'*df_table.shape[1])
+# #print(df_table)
 
-os.system('cp '+fn+'.tex'+' '+tex_dic['dir'][0])
+# os.system('cp '+fn+'.tex'+' '+tex_dic['dir'][0])
 
-aux = df_table.to_latex( index=False, escape=False, label=fn, caption=cpt, column_format='r'*df_table.shape[1])
-tex_dic['comp_table'].append(aux)
+# aux = df_table.to_latex( index=False, escape=False, label=fn, caption=cpt, column_format='r'*df_table.shape[1])
+# tex_dic['comp_table'].append(aux)
 
-#sys.exit()
+# #sys.exit()
 #%%    
 
 # radarchart

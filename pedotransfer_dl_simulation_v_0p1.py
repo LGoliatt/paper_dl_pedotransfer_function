@@ -66,12 +66,14 @@ for run in range(0, 100):
        
         # model parametrization        
         M={
-           'M1':[ 1,     100,    0.05,    1, 1], 
-           'M2':[ 2,     100,    0.05,    1, 1], 
-           'M3':[ 3,     100,    0.05,    1, 1], 
-           'M4':[ 4,     100,    0.05,    1, 1],
-           'M5':[ 5,     100,    0.05,    1, 1],
-           'M6':[ 3,     100,    0.05,    1, 0], 
+           #'M1' :[ 1,     100,    0.05,    1, 1], 
+           #'M2' :[ 2,     100,    0.05,    1, 1], 
+           #'M3' :[ 3,     100,    0.05,    1, 1], 
+           #'M4' :[ 4,     100,    0.05,    1, 1],
+           #'M5' :[ 5,     100,    0.05,    1, 1],
+           'M6' :[ 6,     100,    0.05,    1, 1], 
+           'M9' :[ 9,     100,    0.05,    1, 1], 
+           'M12':[12,     100,    0.05,    1, 1], 
            #'LM':[ 1,       1,    0.05,    0, 0], 
           }
         
@@ -85,7 +87,10 @@ for run in range(0, 100):
             plot_model(model, show_shapes=True, show_dtype=True, show_layer_activations=True,)
             
             callback = tf.keras.callbacks.EarlyStopping(monitor='loss', patience=10000)
-            history = model.fit(X_train,y_train, epochs=5000, batch_size=int(n_samples/1), callbacks=[callback],verbose=1,)
+            history = model.fit(X_train,y_train, epochs=5000, 
+                                batch_size=int(n_samples/1), 
+                                callbacks=[callback],
+                                verbose=0,)
     
             y_pred=model.predict(X_test)
             pl.plot(history.history['loss'])
