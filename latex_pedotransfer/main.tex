@@ -1,0 +1,173 @@
+
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{algorithm2e}
+\usepackage{amsmath,mathptmx,amssymb}
+\usepackage{bm}
+\usepackage{algorithm2e}
+\usepackage[sort,comma]{natbib}
+\usepackage[bookmarksnumbered=true]{hyperref} 
+\hypersetup{
+    colorlinks = true,
+    linkcolor = blue,
+    anchorcolor = blue,
+    citecolor = blue,
+    filecolor = blue,
+    urlcolor = blue
+    }
+    
+%opening
+\title{}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+
+\end{abstract}
+
+
+%----------------------------------------------------------------
+\section{Introduction}
+%----------------------------------------------------------------
+
+\subsection{Research background}
+\subsection{Literature review}
+\subsection{Research motivation}
+\subsection{Research objectives}
+
+ 
+%----------------------------------------------------------------
+\section{Modeling approach}
+%----------------------------------------------------------------
+
+
+%----------------------------------------------------------------
+\section{Results and discussion}
+%----------------------------------------------------------------
+
+
+
+\begin{table}
+\centering
+\caption{Caption to be inserted.}
+\label{pedotransfer_p_values_test.tex}
+\begin{tabular}{llll}
+\hline
+ Dataset &  Output &     R$^2$ &      RMSE \\
+\hline
+ Denmark &    T0.1 & 5.770e-04 & 1.783e-04 \\
+ Denmark &      T1 & 1.719e-04 & 2.734e-04 \\
+ Denmark &     T10 & 4.481e-04 & 7.963e-04 \\
+ Denmark &    T150 & 2.121e-03 & 5.637e-03 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\begin{table}
+\centering
+\caption{Caption to be inserted.}
+\label{pedotransfer_comparison_datasets_table.tex}
+\begin{tabular}{rrrrr}
+\hline
+Dataset & Output & Estimator &                R$^2$ &                 RMSE \\
+\hline
+Denmark &   T0.1 &        M1 &        0.510 (0.063) &        0.034 (0.002) \\
+Denmark &   T0.1 &        M2 &        0.627 (0.084) &        0.030 (0.003) \\
+Denmark &   T0.1 &        M3 &        0.724 (0.074) &        0.025 (0.003) \\
+Denmark &   T0.1 &        M4 &        0.758 (0.117) &        0.023 (0.005) \\
+Denmark &   T0.1 &        M5 & { \bf 0.830} (0.071) & { \bf 0.020} (0.004) \\
+Denmark &   T0.1 &        M6 &        0.696 (0.109) &        0.027 (0.004) \\
+Denmark &     T1 &        M1 &        0.810 (0.025) &        0.041 (0.003) \\
+Denmark &     T1 &        M2 &        0.906 (0.024) &        0.028 (0.004) \\
+Denmark &     T1 &        M3 &        0.935 (0.018) &        0.024 (0.003) \\
+Denmark &     T1 &        M4 & { \bf 0.945} (0.030) & { \bf 0.021} (0.005) \\
+Denmark &     T1 &        M5 &        0.941 (0.035) &        0.022 (0.006) \\
+Denmark &     T1 &        M6 &        0.928 (0.034) &        0.025 (0.005) \\
+Denmark &    T10 &        M1 &        0.803 (0.025) &        0.036 (0.003) \\
+Denmark &    T10 &        M2 &        0.904 (0.024) &        0.025 (0.003) \\
+Denmark &    T10 &        M3 &        0.930 (0.026) &        0.021 (0.003) \\
+Denmark &    T10 &        M4 & { \bf 0.933} (0.041) & { \bf 0.020} (0.005) \\
+Denmark &    T10 &        M5 &        0.923 (0.050) &        0.022 (0.006) \\
+Denmark &    T10 &        M6 &        0.928 (0.033) &        0.021 (0.004) \\
+Denmark &   T150 &        M1 &        0.788 (0.042) &        0.021 (0.002) \\
+Denmark &   T150 &        M2 &        0.859 (0.037) &        0.017 (0.003) \\
+Denmark &   T150 &        M3 & { \bf 0.919} (0.028) & { \bf 0.013} (0.002) \\
+Denmark &   T150 &        M4 &        0.913 (0.045) &        0.013 (0.004) \\
+Denmark &   T150 &        M5 &        0.900 (0.061) &        0.014 (0.005) \\
+Denmark &   T150 &        M6 &        0.894 (0.047) &        0.015 (0.004) \\
+\hline
+\end{tabular}
+\end{table}
+\begin{table}
+\centering
+\caption{Caption to be inserted.}
+\label{pedotransfer_comparison_datasets_table.tex}
+\begin{tabular}{rrrrr}
+\hline
+Dataset & Output & Estimator &                R$^2$ &                 RMSE \\
+\hline
+Denmark &   T0.1 &        M1 &        0.510 (0.063) &        0.034 (0.002) \\
+Denmark &     T1 &        M1 & { \bf 0.810} (0.025) &        0.041 (0.003) \\
+Denmark &    T10 &        M1 &        0.803 (0.025) &        0.036 (0.003) \\
+Denmark &   T150 &        M1 &        0.788 (0.042) & { \bf 0.021} (0.002) \\
+Denmark &   T0.1 &        M2 &        0.627 (0.084) &        0.030 (0.003) \\
+Denmark &     T1 &        M2 & { \bf 0.906} (0.024) &        0.028 (0.004) \\
+Denmark &    T10 &        M2 &        0.904 (0.024) &        0.025 (0.003) \\
+Denmark &   T150 &        M2 &        0.859 (0.037) & { \bf 0.017} (0.003) \\
+Denmark &   T0.1 &        M3 &        0.724 (0.074) &        0.025 (0.003) \\
+Denmark &     T1 &        M3 & { \bf 0.935} (0.018) &        0.024 (0.003) \\
+Denmark &    T10 &        M3 &        0.930 (0.026) &        0.021 (0.003) \\
+Denmark &   T150 &        M3 &        0.919 (0.028) & { \bf 0.013} (0.002) \\
+Denmark &   T0.1 &        M4 &        0.758 (0.117) &        0.023 (0.005) \\
+Denmark &     T1 &        M4 & { \bf 0.945} (0.030) &        0.021 (0.005) \\
+Denmark &    T10 &        M4 &        0.933 (0.041) &        0.020 (0.005) \\
+Denmark &   T150 &        M4 &        0.913 (0.045) & { \bf 0.013} (0.004) \\
+Denmark &   T0.1 &        M5 &        0.830 (0.071) &        0.020 (0.004) \\
+Denmark &     T1 &        M5 & { \bf 0.941} (0.035) &        0.022 (0.006) \\
+Denmark &    T10 &        M5 &        0.923 (0.050) &        0.022 (0.006) \\
+Denmark &   T150 &        M5 &        0.900 (0.061) & { \bf 0.014} (0.005) \\
+Denmark &   T0.1 &        M6 &        0.696 (0.109) &        0.027 (0.004) \\
+Denmark &     T1 &        M6 & { \bf 0.928} (0.034) &        0.025 (0.005) \\
+Denmark &    T10 &        M6 &        0.928 (0.033) &        0.021 (0.004) \\
+Denmark &   T150 &        M6 &        0.894 (0.047) & { \bf 0.015} (0.004) \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[!htb] \centering
+\includegraphics[width=0.4\linewidth]{./img/pedotransfercmpmet_denmark_r2_bar.png}
+\includegraphics[width=0.4\linewidth]{./img/pedotransfercmpmet_denmark_rmse_bar.png}
+\caption{\label{fig:pedotransfercmpmet_denmark_rmse_bar} To be inserted.}
+\end{figure}
+
+
+\begin{figure}[!htb] \centering
+\includegraphics[width=0.4\linewidth]{./img/pedotransferradarchart_test_denmark_t0.1.png}
+\includegraphics[width=0.4\linewidth]{./img/pedotransferradarchart_test_denmark_t1.png}
+\includegraphics[width=0.4\linewidth]{./img/pedotransferradarchart_test_denmark_t10.png}
+\includegraphics[width=0.4\linewidth]{./img/pedotransferradarchart_test_denmark_t150.png}
+\caption{\label{fig:pedotransferradarchart_test_denmark_t150} To be inserted.}
+\end{figure}
+
+
+%----------------------------------------------------------------
+\section{Conclusion}
+%----------------------------------------------------------------
+
+
+%----------------------------------------------------------------
+\bibliographystyle{apalike}
+\bibliography{references}
+%----------------------------------------------------------------
+
+
+\end{document}
