@@ -1,0 +1,117 @@
+import pandas as pd
+import numpy as np
+import os
+import pylab as pl
+
+import itertools
+
+import tensorflow as tf
+from tensorflow.keras.utils import to_categorical, plot_model
+from keras.layers import Dense, Dropout, Normalization, SimpleRNN
+from sklearn.impute import KNNImputer
+from sklearn.model_selection import train_test_split  
+from sklearn.metrics import plot_confusion_matrix, confusion_matrix, ConfusionMatrixDisplay
+from sklearn.metrics import classification_report, r2_score, mean_squared_error
+from keras.models import Sequential
+from keras.constraints import NonNeg
+    
+from keras.layers import Input, Concatenate
+from keras.models import Model
+ 
+    
+def create_model(x, shape):
+    act={0:'linear', 1:'relu', 2:'tanh', 3:'sigmoid', 4:'swish'}
+    af=act[int(x[3])]
+    model = Sequential()
+    #Normalization()
+    model.add(Dense(x[1], input_dim=shape[0], activation=af, name='layer_0'))    
+    model.add(Dropout(x[2], name='dropout_0'))
+    for i in range(1,x[0]):
+        #Normalization()
+        model.add(Dense(x[1], activation=af, name='layer_'+str(i)))
+        model.add(Dropout(x[2], name='dropout_'+str(i)))
+        #Normalization()
+        
+    oaf=act[int(x[4])]
+        
+    model.add(Dense(shape[1], activation=oaf, name='output'))
+    model.compile(loss='mse', optimizer='adam', metrics=['mae'])
+    return model
+
+
+#%%
+from read_data_pedotransfer import *
+pd.options.display.float_format = '{:.3f}'.format
+
+for run in range(0, 100):
+    random_seed=run*37+111
+    datasets = [
+        #read_pedotransfer(dataset='Amazon', seed=random_seed, plot=False),
+        #read_pedotransfer(dataset='Brazil' , seed=random_seed, plot=False),
+        read_pedotransfer(dataset='Denmark', seed=random_seed, plot=False), # https://acsess.onlinelibrary.wiley.com/doi/10.2136/vzj2019.06.0063
+        ]
+    
+    
+    for dataset in datasets:#[:1]:
+        dr=dataset['name'].replace(' ','_').replace("'","").lower()
+        path='./json_pedotransfer_function_'+dr+'/'
+        os.system('mkdir  '+path)
+        
+        dataset_name                    = dataset['name']
+        y_train, y_test                 = dataset['y_train'].T, dataset['y_test'].T
+        X_train, X_test                 = dataset['X_train'], dataset['X_test']
+        target_names                    = dataset['target_names']
+         
+        n_samples, n_features  = X_train.shape
+       
+        # model parametrization        
+        M={
+           'M1':[ 1,     100,    0.05,    1, 1], 
+           'M2':[ 2,     100,    0.05,    1, 1], 
+           'M3':[ 3,     100,    0.05,    1, 1], 
+           'M4':[ 4,     100,    0.05,    1, 1],
+           'M5':[ 5,     100,    0.05,    1, 1],
+           'M6':[ 3,     100,    0.05,    1, 0], 
+           #'LM':[ 1,       1,    0.05,    0, 0], 
+          }
+        
+        n_outputs=y_train.shape[1]
+        
+        for model_name in M:
+            x=M[model_name]
+                
+            model=create_model(x, (X_train.shape[1], n_outputs) )
+            model.summary()
+            plot_model(model, show_shapes=True, show_dtype=True, show_layer_activations=True,)
+            
+            callback = tf.keras.callbacks.EarlyStopping(monitor='loss', patience=10000)
+            history = model.fit(X_train,y_train, epochs=5000, batch_size=int(n_samples/1), callbacks=[callback],verbose=1,)
+    
+            y_pred=model.predict(X_test)
+            pl.plot(history.history['loss'])
+            pl.show()
+            targets = [i.replace('T','$\\theta_{')+'}$' for i in target_names]
+            targets = target_names
+            l=[]
+            
+            npl=int((y_test.shape[1]+1)/2 if y_test.shape[1]%2 else y_test.shape[1]/2)
+            fig, ax = pl.subplots(2, npl, constrained_layout=True)
+            l=[]
+            for i in range(y_test.shape[1]):               
+                r2=r2_score(y_test[:,i], y_pred[:,i])
+                rmse=mean_squared_error(y_test[:,i], y_pred[:,i])**0.5
+                #pl.figure()
+                ax.flat[i].plot(y_test[:,i], y_test[:,i], y_pred[:,i], y_test[:,i], '.')
+                ax.flat[i].set_title('('+model_name+') '+dataset_name+' - '+targets[i]+'\n'+"R$^2$=%0.3f"%(r2))
+                ax.flat[i].set_aspect('equal')
+                dic={'Run':run,'Model':model_name, 'Dataset':dataset_name, 
+                     'Target':targets[i], 
+                     'No. layers':x[0], 'Hidden Act.function':x[3],
+                     'Output Act.function':x[4], 'Dropout rate': x[2], 
+                     'R$^2$':r2, 'RMSE':rmse, }
+                l.append(dic)
+                print(dic.values())
+            pl.show()
+            
+            dat=pd.DataFrame(l)
+            dat.to_json(path+dataset_name+'model_'+model_name+'_'+str(run)+'.json')
