@@ -46,9 +46,9 @@ pd.options.display.float_format = '{:.3f}'.format
 for run in range(0, 100):
     random_seed=run*37+111
     datasets = [
-        #read_pedotransfer(dataset='Amazon', seed=random_seed, plot=False),
+        read_pedotransfer(dataset='Amazon', seed=random_seed, plot=False),
         #read_pedotransfer(dataset='Brazil' , seed=random_seed, plot=False),
-        read_pedotransfer(dataset='Denmark', seed=random_seed, plot=False), # https://acsess.onlinelibrary.wiley.com/doi/10.2136/vzj2019.06.0063
+        #read_pedotransfer(dataset='Denmark', seed=random_seed, plot=False), # https://acsess.onlinelibrary.wiley.com/doi/10.2136/vzj2019.06.0063
         ]
     
     
@@ -66,16 +66,16 @@ for run in range(0, 100):
        
         # model parametrization        
         M={
-           #'M1' :[ 1,     100,    0.05,    1, 1], 
-           #'M2' :[ 2,     100,    0.05,    1, 1], 
-           #'M3' :[ 3,     100,    0.05,    1, 1], 
-           #'M4' :[ 4,     100,    0.05,    1, 1],
-           #'M5' :[ 5,     100,    0.05,    1, 1],
-           #'M6' :[ 6,     100,    0.05,    1, 1], 
+           'M1' :[ 1,     100,    0.05,    1, 1], 
+           'M2' :[ 2,     100,    0.05,    1, 1], 
+           'M3' :[ 3,     100,    0.05,    1, 1], 
+           'M4' :[ 4,     100,    0.05,    1, 1],
+           'M5' :[ 5,     100,    0.05,    1, 1],
+           'M6' :[ 6,     100,    0.05,    1, 1], 
            'M7' :[ 7,     100,    0.05,    1, 1], 
            'M8' :[ 8,     100,    0.05,    1, 1], 
-           #'M9' :[ 9,     100,    0.05,    1, 1], 
-           #'M12':[12,     100,    0.05,    1, 1], 
+           'M9' :[ 9,     100,    0.05,    1, 1], 
+           'M12':[12,     100,    0.05,    1, 1], 
            #'LM':[ 1,       1,    0.05,    0, 0], 
           }
         
@@ -95,10 +95,10 @@ for run in range(0, 100):
                                 verbose=0,)
     
             y_pred=model.predict(X_test)
-            pl.plot(history.history['loss'])
+            #pl.plot(history.history['loss'])
             pl.show()
             targets = [i.replace('T','$\\theta_{')+'}$' for i in target_names]
-            targets = target_names
+            #targets = target_names
             l=[]
             
             npl=int((y_test.shape[1]+1)/2 if y_test.shape[1]%2 else y_test.shape[1]/2)
@@ -112,7 +112,8 @@ for run in range(0, 100):
                 ax.flat[i].set_title('('+model_name+') '+dataset_name+' - '+targets[i]+'\n'+"R$^2$=%0.3f"%(r2))
                 ax.flat[i].set_aspect('equal')
                 dic={'Run':run,'Model':model_name, 'Dataset':dataset_name, 
-                     'Target':targets[i], 
+                     'Target':targets[i],
+                     'y_test':y_test[:,i], 'y_pred': y_pred[:,i], 
                      'No. layers':x[0], 'Hidden Act.function':x[3],
                      'Output Act.function':x[4], 'Dropout rate': x[2], 
                      'R$^2$':r2, 'RMSE':rmse, }
