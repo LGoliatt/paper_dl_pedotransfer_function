@@ -148,6 +148,7 @@ pkl_list  = []
 
 pkl_list   += glob.glob('./json_pedotransfer_function_denmark/*.json')
 pkl_list   += glob.glob('./json_pedotransfer_function_brazil/*.json')
+pkl_list   += glob.glob('./json_pedotransfer_function_amazon/*.json')
 
 #pkl_list   += glob.glob('./pkl_pedotransfer_ml_opt_amazon/*.json')
 
