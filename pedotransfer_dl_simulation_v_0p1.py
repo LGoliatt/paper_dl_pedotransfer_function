@@ -4,7 +4,7 @@ import os
 import pylab as pl
 
 import itertools
-
+from scipy import stats
 import tensorflow as tf
 from tensorflow.keras.utils import to_categorical, plot_model
 from keras.layers import Dense, Dropout, Normalization, SimpleRNN
@@ -41,14 +41,16 @@ def create_model(x, shape):
 
 #%%
 from read_data_pedotransfer import *
+from read_data_z3 import *
 pd.options.display.float_format = '{:.3f}'.format
 
 for run in range(0, 100):
     random_seed=run*37+111
     datasets = [
-        read_pedotransfer(dataset='Amazon', seed=random_seed, plot=False),
+        #read_pedotransfer(dataset='Amazon', seed=random_seed, plot=False),
         #read_pedotransfer(dataset='Brazil' , seed=random_seed, plot=False),
         #read_pedotransfer(dataset='Denmark', seed=random_seed, plot=False), # https://acsess.onlinelibrary.wiley.com/doi/10.2136/vzj2019.06.0063
+        read_zhang(target='UCS', dataset='Z3', seed=random_seed),
         ]
     
     
@@ -98,7 +100,7 @@ for run in range(0, 100):
             #pl.plot(history.history['loss'])
             pl.show()
             targets = [i.replace('T','$\\theta_{')+'}$' for i in target_names]
-            #targets = target_names
+            targets = target_names
             l=[]
             
             npl=int((y_test.shape[1]+1)/2 if y_test.shape[1]%2 else y_test.shape[1]/2)
@@ -106,17 +108,18 @@ for run in range(0, 100):
             l=[]
             for i in range(y_test.shape[1]):               
                 r2=r2_score(y_test[:,i], y_pred[:,i])
+                r=stats.pearsonr(y_test[:,i], y_pred[:,i])[0]
                 rmse=mean_squared_error(y_test[:,i], y_pred[:,i])**0.5
                 #pl.figure()
                 ax.flat[i].plot(y_test[:,i], y_test[:,i], y_pred[:,i], y_test[:,i], '.')
-                ax.flat[i].set_title('('+model_name+') '+dataset_name+' - '+targets[i]+'\n'+"R$^2$=%0.3f"%(r2))
+                ax.flat[i].set_title('('+model_name+') '+dataset_name+' - '+targets[i]+'\n'+"R=%0.3f"%(r))
                 ax.flat[i].set_aspect('equal')
                 dic={'Run':run,'Model':model_name, 'Dataset':dataset_name, 
                      'Target':targets[i],
                      'y_test':y_test[:,i], 'y_pred': y_pred[:,i], 
                      'No. layers':x[0], 'Hidden Act.function':x[3],
                      'Output Act.function':x[4], 'Dropout rate': x[2], 
-                     'R$^2$':r2, 'RMSE':rmse, }
+                     'R$^2$':r2, 'R':r, 'RMSE':rmse, }
                 l.append(dic)
                 print(dic.values())
             pl.show()

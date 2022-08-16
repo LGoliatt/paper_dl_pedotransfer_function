@@ -146,9 +146,10 @@ pkl_list  = []
 #     pkl_list += glob.glob(p+'/'+'*.pkl')
 #pkl_list   += glob.glob('./pkl_gwo_d*[1-7]*/*.pkl')
 
-pkl_list   += glob.glob('./json_pedotransfer_function_denmark/*.json')
-pkl_list   += glob.glob('./json_pedotransfer_function_brazil/*.json')
-pkl_list   += glob.glob('./json_pedotransfer_function_amazon/*.json')
+#pkl_list   += glob.glob('./json_pedotransfer_function_denmark/*.json')
+#pkl_list   += glob.glob('./json_pedotransfer_function_brazil/*.json')
+#pkl_list   += glob.glob('./json_pedotransfer_function_amazon/*.json')
+pkl_list   += glob.glob('./json_pedotransfer_function_z3/*.json')
 
 #pkl_list   += glob.glob('./pkl_pedotransfer_ml_opt_amazon/*.json')
 
@@ -320,9 +321,9 @@ C=A
 #%%
 
 metrics=[
-        #'R', 
+        'R', 
         #'WI',
-        'R$^2$', 
+        #'R$^2$', 
         #'RRMSE',
         #'RMSELKX', 'RMSELQ', 
         #'RMSE$(K_x<100)$', 'RMSE$(B/H<50)$', 
