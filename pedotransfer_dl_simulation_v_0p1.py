@@ -57,7 +57,7 @@ for run in range(0, 100):
     for dataset in datasets:#[:1]:
         dr=dataset['name'].replace(' ','_').replace("'","").lower()
         path='./json_pedotransfer_function_'+dr+'/'
-        os.system('mkdir  '+path)
+        os.system('mkdir -p '+path)
         
         dataset_name                    = dataset['name']
         y_train, y_test                 = dataset['y_train'].T, dataset['y_test'].T
