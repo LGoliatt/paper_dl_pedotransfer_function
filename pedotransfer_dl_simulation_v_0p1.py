@@ -42,21 +42,29 @@ def create_model(x, shape):
 #%%
 from read_data_pedotransfer import *
 from read_data_z3 import *
+from read_data_klotar import *
+from read_data_mehdi import *
+
 pd.options.display.float_format = '{:.3f}'.format
 
 for run in range(0, 100):
     random_seed=run*37+111
     datasets = [
-        #read_pedotransfer(dataset='Amazon', seed=random_seed, plot=False),
-        #read_pedotransfer(dataset='Brazil' , seed=random_seed, plot=False),
-        #read_pedotransfer(dataset='Denmark', seed=random_seed, plot=False), # https://acsess.onlinelibrary.wiley.com/doi/10.2136/vzj2019.06.0063
-        read_zhang(target='UCS', dataset='Z3', seed=random_seed),
+        read_pedotransfer(dataset='Amazon', seed=random_seed, plot=False),
+        read_pedotransfer(dataset='Brazil' , seed=random_seed, plot=False),
+        read_pedotransfer(dataset='Denmark', seed=random_seed, plot=False), # https://acsess.onlinelibrary.wiley.com/doi/10.2136/vzj2019.06.0063
+        #read_zhang(target='UCS', dataset='Z3', seed=random_seed),
+        #read_klotar(dataset='K$_{10}$', test=-1, seed=random_seed, plot=False),
+        #read_klotar(dataset= 'K$_{S}$', test=-1, seed=random_seed, plot=False),
+        #read_mehdi(dataset='K$sat$', test=-1, seed=random_seed, plot=False),            
         ]
     
     
     for dataset in datasets:#[:1]:
         dr=dataset['name'].replace(' ','_').replace("'","").lower()
         path='./json_pedotransfer_function_'+dr+'/'
+        path=path.replace('$','').replace('{','').replace('}','')
+
         os.system('mkdir -p '+path)
         
         dataset_name                    = dataset['name']
@@ -125,4 +133,6 @@ for run in range(0, 100):
             pl.show()
             
             dat=pd.DataFrame(l)
-            dat.to_json(path+dataset_name+'model_'+model_name+'_'+str(run)+'.json')
+            js=path+dataset_name+'model_'+model_name+'_'+str(run)+'.json'
+            js=js.replace('$','').replace('{','').replace('}','')
+            dat.to_json(js)
