@@ -110,7 +110,7 @@ for run in range(0, 100):
             targets = [i.replace('T','$\\theta_{')+'}$' for i in target_names]
             targets = target_names
             l=[]
-            
+            #%%
             npl=int((y_test.shape[1]+1)/2 if y_test.shape[1]%2 else y_test.shape[1]/2)
             fig, ax = pl.subplots(2, npl, constrained_layout=True)
             l=[]
@@ -119,9 +119,32 @@ for run in range(0, 100):
                 r=stats.pearsonr(y_test[:,i], y_pred[:,i])[0]
                 rmse=mean_squared_error(y_test[:,i], y_pred[:,i])**0.5
                 #pl.figure()
-                ax.flat[i].plot(y_test[:,i], y_test[:,i], y_pred[:,i], y_test[:,i], '.')
-                ax.flat[i].set_title('('+model_name+') '+dataset_name+' - '+targets[i]+'\n'+"R=%0.3f"%(r))
+                
+                #ax.flat[i].plot(y_test[:,i], y_test[:,i], y_pred[:,i], y_test[:,i], '.')
+                ax.flat[i].set_title('('+model_name+') '+dataset_name+' - '+targets[i]+'\n'+"R=%0.3f"%(r))            
                 ax.flat[i].set_aspect('equal')
+
+                #ax.flat[i].plot(y_train[:,i].ravel(),     y_train[:,i].ravel(), 'k-', label=None, alpha=0.8,)
+                #ax.flat[i].plot(y_train[:,i].ravel(), 1.2*y_train[:,i].ravel(), 'y-', label=None, alpha=0.8,)
+                #ax.flat[i].plot(y_train[:,i].ravel(), 0.8*y_train[:,i].ravel(), 'c-', label=None, alpha=0.8,)
+               
+                ax.flat[i].plot(y_test[:,i].ravel(),    y_test[:,i].ravel(), 'k-', label=None, alpha=0.8,)
+                ax.flat[i].plot(y_test[:,i].ravel(), 1.1*y_test[:,i].ravel(), 'y-', label='10\% inc.', alpha=0.8,)
+                ax.flat[i].plot(y_test[:,i].ravel(), 0.9*y_test[:,i].ravel(), 'c-', label='10\% dec.', alpha=0.8,)
+               
+                ##ax.flat[i].plot(y_train.ravel(), y_train.ravel(), 'k-', label=None, alpha=0.8,)
+                ##ax.flat[i].plot(y_train.ravel(), y_train_pred.ravel(), 'b.',label='Train', alpha=0.79,)
+                if y_test.shape[0] > 0:
+                    #ax.flat[i].plot(y_test[:,i].ravel(), y_test[:,i].ravel(), y_test[:,i].ravel(), y_pred[:,i].ravel(), '.')
+                    ax.flat[i].plot(y_test[:,i].ravel(), y_test[:,i].ravel(),  'k-', label=None, alpha=0.8,)
+                    ax.flat[i].plot(y_test[:,i].ravel(), y_pred[:,i].ravel(), 'r.' ,label='Test', alpha=0.79,)
+                ##ax.flat[i].ylabel(dataset_name)
+                #ax.flat[i].set_aspect('equal')
+                #if i==(y_test.shape[1]-1):
+                #     ax.flat[i].legend(bbox_to_anchor=(2.5,0.5))
+                #     #fig.legend(loc='upper right')
+                #pl.legend([line1, line2, line3], ['label1', 'label2', 'label3'])
+
                 dic={'Run':run,'Model':model_name, 'Dataset':dataset_name, 
                      'Target':targets[i],
                      'y_test':y_test[:,i], 'y_pred': y_pred[:,i], 
@@ -131,7 +154,7 @@ for run in range(0, 100):
                 l.append(dic)
                 print(dic.values())
             pl.show()
-            
+            #%%
             dat=pd.DataFrame(l)
             js=path+dataset_name+'model_'+model_name+'_'+str(run)+'.json'
             js=js.replace('$','').replace('{','').replace('}','')
