@@ -5,7 +5,6 @@
 import numpy as np
 import matplotlib
 import pandas as pd
-from pandas.core.base import DataError
 import math
 import matplotlib.pyplot as pl
 import scipy as sp
@@ -394,7 +393,7 @@ C['Output']=C['Target']
 C['Estimator']=C['Model']
 
 #%%
-for f,df in C.groupby(['Phase', ]):
+for (f,),df in C.groupby(['Phase', ]):
  if f!='TRAIN':
     anova=[]
     #df1 = df[df['Estimator']!=ref_estimator]
@@ -421,7 +420,7 @@ for f,df in C.groupby(['Phase', ]):
                         #-pl.ylabel(m)
                         #-pl.show()     
                         anova.append({ #m:fmt(p_),
-                                      'Phase':f, 
+                                      'Phase':f[0], 
                                       'Output':o,'Metric':m, 'F-value':fmt(f_), 
                                       'p-value':fmt(p_,"%1.3e"), 'Dataset':d})
 
